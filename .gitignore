@@ -28,6 +28,7 @@ yarn-error.log*
 # local working files and generated artifacts
 /tmp/
 /output/
+/private-guides/
 
 # system and editor files
 .DS_Store
