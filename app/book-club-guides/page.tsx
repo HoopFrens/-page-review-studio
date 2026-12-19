@@ -55,7 +55,7 @@ export default function BookClubGuidesPage() {
             {bookClubGuides.map((guide) => (
               <article key={guide.id} className="overflow-hidden border border-brand-steel/35 bg-white/55">
                 <div className="grid sm:grid-cols-[.82fr_1.18fr]">
-                  <div className="relative aspect-[.773] min-h-[340px] bg-brand-brown sm:min-h-full">
+                  <div className="relative aspect-[.773] w-full self-start overflow-hidden bg-brand-brown">
                     <Image
                       src={guide.cover}
                       alt={`${guide.title} cover`}
