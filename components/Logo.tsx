@@ -1,36 +1,45 @@
 import Image from "next/image";
-import logo from "@/public/brand/page-review-studio-logo.png";
+import darkLogo from "@/public/brand/page-review-studio-logo.png";
+import lightCreamLogo from "@/public/brand/page-review-studio-logo-light-cream.png";
 import { logoArtwork } from "@/lib/brand";
 
 type LogoProps = {
-  framed?: boolean;
+  tone?: "on-light" | "on-dark";
   decorative?: boolean;
   preload?: boolean;
   className?: string;
 };
 
 export default function PageReviewLogo({
-  framed = false,
+  tone = "on-light",
   decorative = false,
   preload = false,
   className = "",
 }: LogoProps) {
+  const artwork = tone === "on-dark"
+    ? {
+        source: lightCreamLogo,
+        width: 3750,
+        viewport: { x: 160, y: 214, width: 3474, height: 404 },
+      }
+    : { source: darkLogo, ...logoArtwork };
+
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center bg-brand-cream ${framed ? "p-4" : ""} ${className}`}>
+    <span className={`inline-flex shrink-0 items-center justify-center ${tone === "on-light" ? "bg-brand-cream" : ""} ${className}`}>
       <span
         className="relative block w-full overflow-hidden"
-        style={{ aspectRatio: `${logoArtwork.viewport.width} / ${logoArtwork.viewport.height}` }}
+        style={{ aspectRatio: `${artwork.viewport.width} / ${artwork.viewport.height}` }}
       >
         <Image
-          src={logo}
+          src={artwork.source}
           alt={decorative ? "" : "Page Review Studio"}
           className="absolute h-auto max-w-none"
           style={{
-            width: `${logoArtwork.width / logoArtwork.viewport.width * 100}%`,
-            left: `${-logoArtwork.viewport.x / logoArtwork.viewport.width * 100}%`,
-            top: `${-logoArtwork.viewport.y / logoArtwork.viewport.height * 100}%`,
+            width: `${artwork.width / artwork.viewport.width * 100}%`,
+            left: `${-artwork.viewport.x / artwork.viewport.width * 100}%`,
+            top: `${-artwork.viewport.y / artwork.viewport.height * 100}%`,
           }}
-          sizes={`(max-width: 640px) ${Math.ceil(288 * logoArtwork.width / logoArtwork.viewport.width)}px, ${Math.ceil(352 * logoArtwork.width / logoArtwork.viewport.width)}px`}
+          sizes={`(max-width: 640px) ${Math.ceil(288 * artwork.width / artwork.viewport.width)}px, ${Math.ceil(352 * artwork.width / artwork.viewport.width)}px`}
           preload={preload}
         />
       </span>

@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-page">
         <div className="grid gap-10 border-b border-brand-gold/40 pb-12 sm:grid-cols-2 lg:grid-cols-[1fr_auto]">
           <div className="min-w-0">
-            <PageReviewLogo framed className="w-full max-w-[20rem] sm:max-w-[24rem]" />
+            <PageReviewLogo tone="on-dark" className="w-full max-w-[20rem] sm:max-w-[24rem]" />
             <p className="mt-6 max-w-sm font-serif text-2xl text-brand-tan">
               Book reviews and essays by Krystal Williams.
             </p>
