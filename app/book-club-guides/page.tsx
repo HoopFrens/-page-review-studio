@@ -35,7 +35,7 @@ export default function BookClubGuidesPage() {
             </div>
             <div className="max-w-2xl text-brand-cream/85">
               <p className="font-serif text-2xl leading-snug text-brand-cream sm:text-3xl">Thoughtful, essay-driven reading guides for readers who aren’t ready to leave a story behind.</p>
-              <p className="mt-6 leading-8">Most book club guides hand you ten generic questions and call it a day. Every Page Review Studio guide is built around a central human question—pairing original literary commentary with chapter-referenced discussion prompts, a Who’s who character refresher, a flexible session plan, and an ink-friendly printable handout.</p>
+              <p className="mt-6 leading-8">Every Page Review Studio guide is built around a central human question—pairing original literary commentary with chapter-referenced discussion prompts, a Who’s who character refresher, a flexible session plan, and an ink-friendly printable handout.</p>
               <p className="mt-4 leading-8">Whether you’re hosting a lively group conversation or sitting quietly with a notebook on your own, these guides are designed to take you deeper into the story—and into what it reveals about us.</p>
               <Button href="/essays" variant="light" className="mt-8">Explore Beyond the Review essays</Button>
             </div>
@@ -45,7 +45,7 @@ export default function BookClubGuidesPage() {
         <section id="guides" className="container-page py-16 sm:py-24">
           <div className="mb-10 flex flex-col gap-4 border-b border-brand-steel/40 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow text-brand-blue">The Jade City Saga</p>
+              <p className="eyebrow text-brand-blue">Green Bone Saga</p>
               <h2 className="display mt-3 text-5xl sm:text-6xl">Choose your reading companion</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-brand-muted">Each guide is a downloadable PDF. Both are designed for readers who have finished the novel.</p>
