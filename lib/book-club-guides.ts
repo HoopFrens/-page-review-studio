@@ -7,7 +7,7 @@ export const bookClubGuides = [
     description:
       "Built for readers who have finished Jade City, this 21-page editorial guide examines what loyalty asks of the Kaul family—and of us. Inside, you’ll find two original essays, a close look at Hilo and Wen’s wedding and how Fonda Lee shapes the story, and discussion questions that move through the rest of the novel without reducing complex characters to easy answers.",
     contents: [
-      "A flexible 60- to 90-minute session plan for in-person or online groups",
+      "A flexible 45-minute session plan for in-person or online groups",
       "Book snapshot and Who’s who in Janloon character refresher",
       "Two essays on loyalty, vows, and craft",
       "Guided discussion questions on loyalty in the rest of the novel and being pulled in three directions",
