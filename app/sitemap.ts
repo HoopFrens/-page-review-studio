@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/reviews`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/essays`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/book-club-guides`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/jade-city-discussion-questions`, changeFrequency: "monthly", priority: 0.7 },
     ...reviewSlugs.map((slug) => ({
       url: `${siteUrl}/reviews/${slug}`,
       changeFrequency: "monthly" as const,
