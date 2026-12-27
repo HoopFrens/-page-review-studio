@@ -14,7 +14,16 @@ export const essayType = defineType({
     }),
     defineField({
       name: "listingThumbnail", title: "Listing thumbnail", type: "image",
-      description: "Optional. Choose the artwork to show beside this essay on the Essays page.",
+      description: "Optional. Shown beside this essay on the Essays page and at the top of the essay.",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Image description",
+          type: "string",
+          description: "Optional. Describe the image for readers who cannot see it.",
+        }),
+      ],
     }),
     defineField({
       name: "slug", title: "Web address", type: "slug",
@@ -27,8 +36,17 @@ export const essayType = defineType({
     defineField({
       name: "review", title: "Original book review", type: "reference", to: [{ type: "review" }],
       options: { disableNew: true, filter: "defined(slug.current)" },
-      description: "Choose the review this essay explores. The website links the essay and review to each other.",
-      validation: rule => rule.required(),
+      description: "Optional. Choose the review this essay explores. Leave blank if the review is not published yet. The website links the essay and review to each other when a review is selected.",
+    }),
+    defineField({
+      name: "bookTitle", title: "Book title", type: "string",
+      description: "Optional. Used on the website when this essay is not linked to a published review.",
+      hidden: ({ document }) => Boolean(document?.review),
+    }),
+    defineField({
+      name: "bookAuthor", title: "Book author", type: "string",
+      description: "Optional. Used with the book title when this essay is not linked to a published review.",
+      hidden: ({ document }) => Boolean(document?.review),
     }),
     defineField({
       name: "excerpt", title: "Short introduction", type: "text", rows: 3,
@@ -38,12 +56,31 @@ export const essayType = defineType({
     defineField({ name: "publishedOn", title: "Publication date", type: "date", validation: rule => rule.required() }),
     defineField({
       name: "body", title: "Essay text", type: "array", validation: rule => rule.required().min(1),
-      of: [defineArrayMember({
-        type: "block",
-        styles: [{ title: "Paragraph", value: "normal" }, { title: "Section heading", value: "h2" }, { title: "Quotation", value: "blockquote" }],
-        lists: [],
-        marks: { decorators: [{ title: "Bold", value: "strong" }, { title: "Italic", value: "em" }] },
-      })],
+      of: [
+        defineArrayMember({
+          type: "block",
+          styles: [{ title: "Paragraph", value: "normal" }, { title: "Section heading", value: "h2" }, { title: "Quotation", value: "blockquote" }],
+          lists: [],
+          marks: { decorators: [{ title: "Bold", value: "strong" }, { title: "Italic", value: "em" }] },
+        }),
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Image description",
+              type: "string",
+              description: "Optional. Describe the image for readers who cannot see it.",
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption",
+              type: "string",
+            }),
+          ],
+        }),
+      ],
     }),
     defineField({
       name: "companion", title: "Companion essay", type: "reference", to: [{ type: "essay" }], weak: true,
@@ -61,5 +98,12 @@ export const essayType = defineType({
       hidden: ({ document }) => !document?.companion,
     }),
   ],
-  preview: { select: { title: "title", subtitle: "review.bookTitle" } },
+  preview: {
+    select: { title: "title", reviewTitle: "review.bookTitle", bookTitle: "bookTitle", media: "listingThumbnail" },
+    prepare: ({ title, reviewTitle, bookTitle, media }) => ({
+      title,
+      subtitle: reviewTitle || bookTitle,
+      media,
+    }),
+  },
 });
