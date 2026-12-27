@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -54,6 +55,21 @@ const keepReading = [
   },
 ] as const;
 
+const guidePreviews = [
+  {
+    src: "/images/jade-city-discussion-questions/jade-city-guide-cover-ipad.jpg",
+    alt: "iPad showing the cover of the Jade City Book Club Guide",
+    width: 1400,
+    height: 932,
+  },
+  {
+    src: "/images/jade-city-discussion-questions/jade-city-guide-essay-ipad.jpg",
+    alt: "iPad showing the What Loyalty Asks of Us essay opener from the Jade City Book Club Guide",
+    width: 1400,
+    height: 933,
+  },
+] as const;
+
 export default function JadeCityDiscussionQuestionsPage() {
   return (
     <>
@@ -70,6 +86,7 @@ export default function JadeCityDiscussionQuestionsPage() {
 
         <article className="container-page py-12 sm:py-20">
           <div className="mx-auto max-w-[44rem] space-y-5 text-lg leading-8">
+            <p className="eyebrow text-brand-blue">A free sneak peek from the Jade City Book Club Guide</p>
             <p>
               I’ve been thinking about loyalty ever since I finished Jade City. The moments that stayed with me were the ones where a character was pulled between people, promises, and personal values. I’m just as interested in what those conflicts reveal about the people experiencing them, and in what they might reveal about me.
             </p>
@@ -110,9 +127,25 @@ export default function JadeCityDiscussionQuestionsPage() {
                 Want to go further?
               </h2>
               <p className="mt-6">
-                The <strong className="font-medium">Jade City Book Club Guide</strong>{" "}
-                is a 21-page Book Club &amp; Solo Reading Companion for readers who have finished the novel. It includes two original essays on loyalty, a close look at Hilo and Wen’s wedding, the full set of discussion questions, and a flexible 45-minute session plan for book clubs. If you’re reading on your own, you can use the same questions with a notebook at your own pace. The full guide contains spoilers for Jade City and is priced at $12.
+                The <em>Jade City</em> Book Club Guide is a 21-page companion for book clubs and solo readers who have finished the novel. It brings both of my <em>Jade City</em> loyalty essays (also published on the site) together in one beautifully designed, full-color guide, alongside the full set of chapter-referenced discussion questions, a Who’s Who character list, a flexible 45-minute session plan for book clubs, and a printable reader handout. If you’re reading on your own, you can use the same questions with a notebook at your own pace. The full guide contains spoilers for <em>Jade City</em> and is $12.
               </p>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                {guidePreviews.map((preview) => (
+                  <figure
+                    key={preview.src}
+                    className="overflow-hidden rounded-md border border-brand-steel/35 bg-white/55 shadow-[0_16px_36px_rgb(54_60_73_/_0.12)]"
+                  >
+                    <Image
+                      src={preview.src}
+                      alt={preview.alt}
+                      width={preview.width}
+                      height={preview.height}
+                      sizes="(max-width: 640px) 100vw, 22rem"
+                      className="h-auto w-full"
+                    />
+                  </figure>
+                ))}
+              </div>
               <Button href="/book-club-guides" className="mt-8">
                 Explore the Jade City Book Club Guide
               </Button>
