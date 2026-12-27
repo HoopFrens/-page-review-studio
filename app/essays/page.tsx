@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { getEssays } from "@/lib/essayRepository";
+import { getEssays, type EssaySummary } from "@/lib/essayRepository";
 import SanityPreview from "@/components/SanityPreview";
 import { linkPreview } from "@/lib/link-preview";
 
@@ -15,13 +15,24 @@ export const metadata: Metadata = {
   ...linkPreview("Beyond the Review · Essays", description),
 };
 
+function essayGroupKey(essay: EssaySummary) {
+  if (essay.reviewSlug) return `review:${essay.reviewSlug}`;
+  if (essay.bookTitle) return `book:${essay.bookTitle.toLocaleLowerCase()}`;
+  return "standalone";
+}
+
+function essayGroupHeadingId(key: string) {
+  return `essays-${key.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "") || "group"}`;
+}
+
 export default async function EssaysPage() {
   const essays = await getEssays();
-  const groups = new Map<string, typeof essays>();
+  const groups = new Map<string, EssaySummary[]>();
   for (const essay of essays) {
-    const group = groups.get(essay.reviewSlug);
+    const key = essayGroupKey(essay);
+    const group = groups.get(key);
     if (group) group.push(essay);
-    else groups.set(essay.reviewSlug, [essay]);
+    else groups.set(key, [essay]);
   }
   return (
     <>
@@ -43,11 +54,19 @@ export default async function EssaysPage() {
             <p>Because sometimes the most meaningful part of a book is what it invites us to explore long after we've finished reading.</p>
           </div>
           <div className="space-y-10">
-            {Array.from(groups, ([reviewSlug, group]) => {
+            {Array.from(groups, ([groupKey, group]) => {
               const first = group[0];
+              const headingId = essayGroupHeadingId(groupKey);
               return (
-                <section key={reviewSlug} aria-labelledby={`essays-${reviewSlug}`}>
-                  <h2 id={`essays-${reviewSlug}`} className="eyebrow mb-4 text-brand-blue">Essays on <cite className="normal-case tracking-normal">{first.bookTitle}</cite> by {first.author}</h2>
+                <section key={groupKey} aria-labelledby={headingId}>
+                  <h2 id={headingId} className="eyebrow mb-4 text-brand-blue">
+                    {first.bookTitle ? (
+                      <>
+                        Essays on <cite className="normal-case tracking-normal">{first.bookTitle}</cite>
+                        {first.author ? <> by {first.author}</> : null}
+                      </>
+                    ) : "More essays"}
+                  </h2>
                   <ul className="divide-y divide-brand-steel/50 border-y hairline">
                     {group.map(essay => (
                       <li key={essay.slug}>
