@@ -12,8 +12,6 @@ export const editorialServices = [
     "id": "substantive-editing",
     "name": "Substantive Editing & Scene Development",
     "description": "Take your manuscript beyond surface-level improvements with hands-on scene and prose refinement.",
-    "investment": "Starting at $0.045 per word",
-    "priceNote": "Minimum project fee: $450",
     "paymentNote": editingPaymentNote,
     "paragraphs": [
       "Sometimes, a scene contains all the right elements but doesn't yet deliver the experience the author intended.",
@@ -43,8 +41,6 @@ export const editorialServices = [
     "id": "line-editing",
     "name": "Line Editing",
     "description": "Refine your prose while preserving the voice, style, and personality behind every word.",
-    "investment": "Starting at $0.032 per word",
-    "priceNote": "Minimum project fee: $300",
     "paymentNote": editingPaymentNote,
     "paragraphs": [
       "You've developed your story. Your characters are established, your scenes are in place, and you're ready to make the writing itself as effective as possible.",
@@ -75,8 +71,6 @@ export const editorialServices = [
     "id": "partial-manuscript-critique",
     "name": "First Chapter & Partial Manuscript Critique",
     "description": "Discover what's working in your opening pages—and what could make them stronger.",
-    "investment": "$275 for up to 5,000 words",
-    "priceNote": "Longer excerpts quoted individually.",
     "paymentNote": "Paid in full at booking.",
     "paragraphs": [
       "Your opening chapters introduce readers to your world, establish expectations, and begin building the emotional connection that carries them through the story.",
@@ -104,8 +98,6 @@ export const editorialServices = [
     "id": "collaborative-narrative-development",
     "name": "Collaborative Narrative Development",
     "description": "For writers who have a story to tell and want a creative editorial partner to help bring it onto the page.",
-    "investment": "Starting at $85 per hour",
-    "priceNote": "Custom project estimates available following an initial review.",
     "paymentNote": "A paid pilot chapter comes first. The larger project begins with a deposit, followed by an invoice at the end of each phase.",
     "paragraphs": [
       "Not every story begins with a polished manuscript. Sometimes, it begins with scattered notes, a rough outline, a collection of memories, or a few paragraphs that hold the potential for something much larger.",

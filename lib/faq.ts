@@ -4,5 +4,5 @@ export const faqs = [
   ["How is pricing determined?", "Rates are starting prices in U.S. dollars. Standard per-word services use the submitted manuscript word count and are subject to the stated minimum project fee. Final quotes depend on length, condition, complexity, and scope. Deliverables and revision expectations are agreed before work begins."],
   ["What if my manuscript is unfinished?", "A first chapter or partial manuscript critique offers feedback on an excerpt. Collaborative Narrative Development can help shape notes, outlines, memories, or rough material into scenes and chapters. Its scope and revision rounds are established in a written agreement."],
   ["Does line editing include proofreading?", "Line editing refines sentences, paragraphs, rhythm, and voice. It does not include major structural revisions, extensive scene rewriting, or a comprehensive final proofreading pass."],
-  ["How do I get started?", "Use the inquiry form to tell me about your project, its current stage, and the support you need. For a focused introduction to my editorial approach, the First Chapter & Partial Manuscript Critique is $275 for up to 5,000 words; longer excerpts are quoted individually."],
+  ["How do I get started?", "Reply to Krystal’s invitation with your manuscript’s word count, its current stage, and the support you’re looking for."],
 ];
