@@ -5,7 +5,7 @@ export const bookClubGuides = [
     subtitle: "A Book Club & Solo Reading Companion for Fonda Lee’s Jade City",
     question: "What happens when a character’s loyalties are divided?",
     description:
-      "Built for readers who have finished Jade City, this 21-page editorial guide examines what loyalty asks of the Kaul family—and of us. Inside, you’ll find two original essays, a close look at Hilo and Wen’s wedding and how Fonda Lee shapes the story, and discussion questions that move through the rest of the novel without reducing complex characters to easy answers.",
+      "Built for readers who have finished Jade City, this 21-page editorial guide examines what loyalty asks of the Kaul family—and of us. Inside, you’ll find both of my Jade City loyalty essays already published on this site, a look at how Fonda Lee shapes the story, and discussion questions that explore the novel without reducing complex characters to easy answers.",
     contents: [
       "A flexible 45-minute session plan for in-person or online groups",
       "Book snapshot and Who’s who in Janloon character refresher",
