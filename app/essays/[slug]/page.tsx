@@ -70,7 +70,17 @@ export default async function EssayPage({ params }: Props) {
           </header>
           {essay.featuredImage ? (
             <div className="pt-8">
-              <EssayImage image={essay.featuredImage} fallbackAlt={essay.title} priority />
+              {essay.reviewUrl && essay.bookTitle ? (
+                <Link
+                  href={essay.reviewUrl}
+                  aria-label={`Read the review of ${essay.bookTitle}`}
+                  className="group block"
+                >
+                  <EssayImage image={essay.featuredImage} fallbackAlt={essay.title} priority />
+                </Link>
+              ) : (
+                <EssayImage image={essay.featuredImage} fallbackAlt={essay.title} priority />
+              )}
             </div>
           ) : null}
           <div className="space-y-5 py-8 text-lg leading-8 [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-4xl [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:pl-5 [&_blockquote]:font-serif [&_blockquote]:text-2xl">

@@ -24,14 +24,14 @@ export default function EssayImage({
 
   return (
     <figure className={portrait ? "mx-auto w-full max-w-[22rem]" : "w-full"}>
-      <div className="border hairline bg-brand-cream p-2 sm:p-3">
+      <div className="overflow-hidden border hairline bg-brand-cream p-2 sm:p-3">
         <Image
           src={image.url}
           alt={alt}
           width={image.width}
           height={image.height}
           sizes={sizes || (portrait ? "(min-width: 640px) 22rem, 80vw" : "(min-width: 768px) 44rem, 100vw")}
-          className="h-auto w-full object-contain"
+          className="h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.015]"
           priority={priority}
         />
       </div>

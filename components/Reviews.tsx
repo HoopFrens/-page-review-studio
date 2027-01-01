@@ -4,6 +4,7 @@ import { getReviewPosts } from "@/lib/reviewRepository";
 import { formatReviewDate } from "@/lib/reviews";
 import Button from "./Button";
 import Reveal from "./Reveal";
+import { reviewArtworkLabel } from "./reviews/ReviewArtworkLink";
 import SectionHeading from "./SectionHeading";
 
 export default async function Reviews() {
@@ -32,7 +33,7 @@ export default async function Reviews() {
               <Link
                 href={`/reviews/${featured.slug}`}
                 className={`${featured.coverTone} group relative block overflow-hidden border-b hairline ${featured.coverTone === "bg-brand-tan" ? "text-brand-brown" : "text-brand-cream"} lg:border-b-0 lg:border-r`}
-                aria-label={`Read ${featured.bookTitle} review`}
+                aria-label={reviewArtworkLabel(featured.bookTitle)}
               >
                 {featured.heroImage ? (
                   <div

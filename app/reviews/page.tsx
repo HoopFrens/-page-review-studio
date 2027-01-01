@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
+import ReviewArtworkLink from "@/components/reviews/ReviewArtworkLink";
 import SanityPreview from "@/components/SanityPreview";
 import { getReviewPosts } from "@/lib/reviewRepository";
 import { formatReviewDate } from "@/lib/reviews";
@@ -35,12 +36,14 @@ export default async function ReviewsPage() {
           <div className="container-page grid gap-8 lg:grid-cols-3">
             {reviewPosts.map((post) => (
               <article key={post.slug} className="flex h-full flex-col border-t hairline pt-7">
-                <div
-                  className={`${post.coverTone} relative mb-7 flex overflow-hidden p-3 ${
-                    post.coverTone === "bg-brand-tan" ? "text-brand-brown" : "text-brand-cream"
-                  }`}
-                >
-                  {post.heroImage ? (
+                {post.heroImage ? (
+                  <ReviewArtworkLink
+                    slug={post.slug}
+                    bookTitle={post.bookTitle}
+                    className={`${post.coverTone} relative mb-7 flex overflow-hidden p-3 ${
+                      post.coverTone === "bg-brand-tan" ? "text-brand-brown" : "text-brand-cream"
+                    }`}
+                  >
                     <div
                       className="relative w-full"
                       style={{ aspectRatio: post.heroAspect ?? 4 / 5 }}
@@ -50,10 +53,16 @@ export default async function ReviewsPage() {
                         alt={post.heroAlt ?? `${post.bookTitle} review artwork`}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-contain"
+                        className="object-contain transition-transform duration-700 group-hover:scale-[1.015]"
                       />
                     </div>
-                  ) : (
+                  </ReviewArtworkLink>
+                ) : (
+                  <div
+                    className={`${post.coverTone} relative mb-7 flex overflow-hidden p-3 ${
+                      post.coverTone === "bg-brand-tan" ? "text-brand-brown" : "text-brand-cream"
+                    }`}
+                  >
                     <div className="flex min-h-56 w-full flex-col justify-between p-4">
                       <p className="eyebrow">{post.category}</p>
                       <div>
@@ -61,8 +70,8 @@ export default async function ReviewsPage() {
                         <p className="mt-2 text-sm">by {post.author}</p>
                       </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-[.62rem] font-semibold uppercase tracking-[.15em] text-brand-muted">
                   <span>{formatReviewDate(post.date)}</span>
                   <span>{post.readingTime}</span>
