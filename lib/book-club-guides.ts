@@ -5,17 +5,18 @@ export const bookClubGuides = [
     subtitle: "A Book Club & Solo Reading Companion for Fonda Lee’s Jade City",
     question: "What happens when a character’s loyalties are divided?",
     description:
-      "Built for readers who have finished Jade City, this 21-page editorial guide examines what loyalty asks of the Kaul family—and of us. Inside, you’ll find both of my Jade City loyalty essays already published on this site, a look at how Fonda Lee shapes the story, and discussion questions that explore the novel without reducing complex characters to easy answers.",
+      "Built for readers who have finished Jade City, this 12-page editorial guide examines what loyalty asks of the Kaul family and of us. Inside, you’ll find an original essay on divided loyalties, three reflection questions, and an activity that explores the promises we make to family, clan, and self.",
     contents: [
-      "A flexible 45-minute session plan for in-person or online groups",
-      "Book snapshot and Who’s who in Janloon character refresher",
-      "Two essays on loyalty, vows, and craft",
-      "Guided discussion questions on loyalty in the rest of the novel and being pulled in three directions",
-      "Closing reflections, Keep reading picks, and an ink-friendly printable reader handout",
+      "Original essay, “The Weight of Two Promises”",
+      "Three reflection questions",
+      "Activity, “Pulled in Three Directions,” with guidance for solo readers",
+      "Closing invitation, with an additional prompt for solo readers",
+      "Optional reference section with a book overview, a Who’s who in Janloon character refresher, and reading recommendations",
     ],
-    pages: 21,
+    pages: 12,
     cover: "/guides/jade-city-guide-cover.jpg",
-    spoiler: "Contains full spoilers for Jade City.",
+    spoiler: "Contains full spoilers for Jade City. Designed for book clubs, libraries, and solo readers.",
+    payhipUrl: "https://payhip.com/b/Ptw1I",
   },
   {
     id: "jade-war",
@@ -25,17 +26,40 @@ export const bookClubGuides = [
     secondQuestion:
       "Once you’ve decided a character is a good person, what would it take to change your mind?",
     description:
-      "Written for readers who have finished Jade War, this 19-page editorial guide explores how allegiance to the Kaul family quietly shapes the way we judge everyone else in the novel.",
+      "For readers who have read Jade War through Chapter 59, this 12-page editorial guide explores how allegiance to the Kaul family quietly shapes the way we judge everyone else in the novel.",
     contents: [
-      "A flexible 60- to 90-minute session plan, including a 60-second Quick Essay Recap",
-      "Book snapshot and updated Who’s who in Jade War refresher",
-      "Original opening essay, “When Good Becomes Gray”",
-      "“The Goodness of Others” — five chapter-referenced character studies of Shae, Tar & Mudt, Wen, Ayt Mada, and Maro & Anden, with tailored discussion questions",
-      "Closing reflections, Keep reading picks, and an ink-friendly printable reader handout",
+      "Original essay, “When Good Becomes Gray”",
+      "Three reflection questions",
+      "Activity, “The Goodness of Others,” with three character studies and prompts for groups and solo readers",
+      "Closing invitation",
+      "Optional reference section with a book overview, a Who’s who in Jade War character refresher, and reading recommendations",
     ],
-    pages: 19,
+    pages: 12,
     cover: "/guides/jade-war-guide-cover.jpg",
-    spoiler: "Contains full spoilers for Jade War.",
+    spoiler:
+      "Contains spoilers for Jade City and for Jade War through Chapter 59. Designed for book clubs, libraries, and solo readers.",
+    payhipUrl: "https://payhip.com/b/rQWZV",
+  },
+  {
+    id: "jade-legacy",
+    title: "Jade Legacy Book Club Guide",
+    subtitle: "A Book Club & Solo Reading Companion for Fonda Lee’s Jade Legacy",
+    question:
+      "What happens when one judgment becomes the whole of what we allow ourselves to see?",
+    description:
+      "For readers who have read Jade Legacy through Chapter 22, this 12-page editorial guide explores the words we use to judge people and what those judgments keep us from seeing.",
+    contents: [
+      "Original essay, “What We Leave Unexplored”",
+      "Three reflection questions",
+      "Activity, “Two Pillars, Two Words”",
+      "Closing invitation, with a prompt for solo readers",
+      "Optional reference section with a book overview, a character refresher through Chapter 22, and reading recommendations",
+    ],
+    pages: 12,
+    cover: "/guides/jade-legacy-guide-cover.jpg",
+    spoiler:
+      "Contains spoilers for Jade City, Jade War, and Jade Legacy through Chapter 22. Designed for book clubs, libraries, and solo readers.",
+    payhipUrl: "https://payhip.com/b/dSBXF",
   },
 ] as const;
 

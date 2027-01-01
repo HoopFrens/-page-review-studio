@@ -19,8 +19,9 @@ export const metadata: Metadata = {
 
 export default function BookClubGuidesPage() {
   const payhipLinks = {
-    "jade-city": process.env.NEXT_PUBLIC_PAYHIP_JADE_CITY_URL,
-    "jade-war": process.env.NEXT_PUBLIC_PAYHIP_JADE_WAR_URL,
+    "jade-city": process.env.NEXT_PUBLIC_PAYHIP_JADE_CITY_URL || bookClubGuides[0].payhipUrl,
+    "jade-war": process.env.NEXT_PUBLIC_PAYHIP_JADE_WAR_URL || bookClubGuides[1].payhipUrl,
+    "jade-legacy": process.env.NEXT_PUBLIC_PAYHIP_JADE_LEGACY_URL || bookClubGuides[2].payhipUrl,
   };
 
   return (
@@ -35,7 +36,7 @@ export default function BookClubGuidesPage() {
             </div>
             <div className="max-w-2xl text-brand-cream/85">
               <p className="font-serif text-2xl leading-snug text-brand-cream sm:text-3xl">Thoughtful, essay-driven reading guides for readers who aren’t ready to leave a story behind.</p>
-              <p className="mt-6 leading-8">Every Page Review Studio guide is built around a central human question—pairing original literary commentary with chapter-referenced discussion prompts, a Who’s who character refresher, a flexible session plan, and an ink-friendly printable handout.</p>
+              <p className="mt-6 leading-8">Every Page Review Studio guide is built around a central human question, pairing an original essay with three reflection questions, a guided activity, and a closing invitation.</p>
               <p className="mt-4 leading-8">Whether you’re hosting a lively group conversation or sitting quietly with a notebook on your own, these guides are designed to take you deeper into the story—and into what it reveals about us.</p>
               <Button href="/essays" variant="light" className="mt-8">Explore Beyond the Review essays</Button>
             </div>
@@ -48,7 +49,7 @@ export default function BookClubGuidesPage() {
               <p className="eyebrow text-brand-blue">Green Bone Saga</p>
               <h2 className="display mt-3 text-5xl sm:text-6xl">Choose your reading companion</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-brand-muted">Each guide is a downloadable PDF. Both are designed for readers who have finished the novel.</p>
+            <p className="max-w-sm text-sm leading-6 text-brand-muted">Each guide is a downloadable PDF with a note telling you how far to read before you begin.</p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2">
@@ -77,7 +78,7 @@ export default function BookClubGuidesPage() {
                       {guide.contents.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-[.72rem] h-1.5 w-1.5 shrink-0 bg-brand-gold" /><span>{item}</span></li>)}
                     </ul>
                     <div className="mt-7 border-t border-brand-steel/30 pt-5">
-                      <p className="text-sm font-semibold text-brand-brown">{guide.spoiler} Designed for book clubs, libraries, and solo readers.</p>
+                      <p className="text-sm font-semibold text-brand-brown">{guide.spoiler}</p>
                       <div className="mt-5 flex items-center justify-between gap-4">
                         <p className="font-serif text-3xl text-brand-brown">$12</p>
                         <GuideCheckoutButton payhipUrl={payhipLinks[guide.id]} />

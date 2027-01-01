@@ -26,17 +26,15 @@ const questions = [
   {
     number: "2.",
     text: "Is loyalty still a virtue even when it starts to transgress your own personal values?",
-    source: "From the Jade City Book Club Guide, page 6",
   },
   {
     number: "3.",
     text: "How do you tell the difference between a promise that is difficult to keep and one that is wrong to keep? Was there a moment in the book that made you think about that?",
-    source: "From the Jade City Book Club Guide, page 13",
   },
   {
     number: "4.",
     text: "Family, clan, or self: which character do you think wrestled the most with issues of loyalty? What led you to that answer?",
-    source: "From the Jade City Book Club Guide, page 20",
+    source: "Adapted from the Jade City Book Club Guide, page 6",
   },
 ] as const;
 
@@ -86,7 +84,7 @@ export default function JadeCityDiscussionQuestionsPage() {
 
         <article className="container-page py-12 sm:py-20">
           <div className="mx-auto max-w-[44rem] space-y-5 text-lg leading-8">
-            <p className="eyebrow text-brand-blue">A free sneak peek from the Jade City Book Club Guide</p>
+            <p className="eyebrow text-brand-blue">Four free questions to explore loyalty in Jade City.</p>
             <p>
               I’ve been thinking about loyalty ever since I finished Jade City. The moments that stayed with me were the ones where a character was pulled between people, promises, and personal values. I’m just as interested in what those conflicts reveal about the people experiencing them, and in what they might reveal about me.
             </p>
@@ -104,7 +102,9 @@ export default function JadeCityDiscussionQuestionsPage() {
                     <p>
                       <strong className="font-medium">{question.number}</strong> {question.text}
                     </p>
-                    <p className="mt-2 font-serif text-lg italic leading-snug text-brand-muted">{question.source}</p>
+                    {"source" in question && (
+                      <p className="mt-2 font-serif text-lg italic leading-snug text-brand-muted">{question.source}</p>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -127,7 +127,7 @@ export default function JadeCityDiscussionQuestionsPage() {
                 Want to go further?
               </h2>
               <p className="mt-6">
-                The <em>Jade City</em> Book Club Guide is a 21-page companion for book clubs and solo readers who have finished the novel. It brings both of my <em>Jade City</em> loyalty essays (also published on the site) together in one beautifully designed, full-color guide, alongside the full set of chapter-referenced discussion questions, a Who’s Who character list, a flexible 45-minute session plan for book clubs, and a printable reader handout. If you’re reading on your own, you can use the same questions with a notebook at your own pace. The full guide contains spoilers for <em>Jade City</em> and is $12.
+                The <em>Jade City</em> Book Club Guide is a 12-page companion for book clubs and solo readers who have finished the novel. It features my essay <em>The Weight of Two Promises</em> along with three reflection questions, a guided activity, and a closing invitation. An optional reference section at the back includes a book overview and a Who’s Who character list. If you’re reading on your own, you can use the guide with a notebook at your own pace. The full guide contains spoilers for <em>Jade City</em> and is $12.
               </p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
                 {guidePreviews.map((preview) => (
